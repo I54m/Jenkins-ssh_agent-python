@@ -17,7 +17,7 @@ RUN apt-get update && \
     && rm -rf /var/lib/apt/lists/*
 
 # Upgrade pip and install Python build tools globally
-RUN python3.12 -m pip install --upgrade pip setuptools wheel build
+RUN python3 -m pip install --upgrade pip setuptools wheel build
 
 # Set working directory to Jenkins agent path
 WORKDIR /home/jenkins/agent
