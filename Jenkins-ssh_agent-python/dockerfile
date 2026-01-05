@@ -1,0 +1,32 @@
+# Base from official SSH agent with JDK 21 on Debian
+FROM jenkins/ssh-agent:latest-debian-jdk21
+
+# Switch to root to install packages
+USER root
+
+# Install Python 3.12, venv, pip, and basic tools
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        python3.12 \
+        python3.12-venv \
+        python3-pip \
+        build-essential \
+        git \
+        curl \
+        ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+# Upgrade pip and install Python build tools globally
+RUN python3.12 -m pip install --upgrade pip setuptools wheel build
+
+# Set working directory to Jenkins agent path
+WORKDIR /home/jenkins/agent
+
+# Expose SSH port for Jenkins connection
+EXPOSE 22
+
+# Ensure the container runs as jenkins user
+USER jenkins
+
+# Default command: start SSH agent
+CMD ["ssh-agent", "-D"]
