@@ -1,5 +1,5 @@
-# Base from official SSH agent with JDK 21 on Debian
-FROM jenkins/ssh-agent:latest-debian-jdk21
+# Base from official SSH agent with JDK 25 on Debian
+FROM jenkins/ssh-agent:latest-debian-jdk25
 
 # Switch to root to install packages
 USER root
